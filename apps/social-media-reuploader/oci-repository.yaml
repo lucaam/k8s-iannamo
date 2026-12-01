@@ -10,8 +10,8 @@ spec:
   url: oci://ghcr.io/lucaam/charts/social-media-reuploader
   ref:
     # Keep it in step with image.tag in helm-release.yaml.
-    tag: 0.11.0
-    digest: sha256:debd0d8a5ca4d7fc669a76c7da280dfed99fc67b4a1a427ad69c32ba9cd5b211
+    tag: 0.13.0
+    digest: sha256:15fd4daf7d5a517f9c590e5ceda95623a32eba0441d7df1c93a66f02f1c36023
   layerSelector:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
