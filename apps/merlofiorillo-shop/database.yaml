@@ -63,7 +63,7 @@ spec:
 
       containers:
         - name: mariadb
-          image: mariadb:11.8.9
+          image: mariadb:11.8.10@sha256:73c35e8483b56390cc98f8d6d9840244bd03c929aea7109490641b9389a18088
           imagePullPolicy: IfNotPresent
 
           ports:
