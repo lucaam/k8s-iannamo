@@ -242,9 +242,19 @@ verso quell'host.
   alla release che corrisponde al tag dell'immagine; l'`OCIRepository`
   accetta solo chart firmati dal workflow di release. Renovate propone chart
   e immagine insieme.
-- Segreti: `social-media-reuploader-secret` (token del bot) e
+- I download passano da una VPN (`vpn.mode: proxy` del chart): un sidecar
+  nativo wireproxy apre un tunnel WireGuard in userspace verso ProtonVPN e
+  offre un proxy HTTP sul loopback del pod, che yt-dlp usa (`YTDLP_PROXY`).
+  Il traffico verso Telegram resta diretto. Il sidecar non chiede privilegi,
+  quindi il namespace mantiene il livello di Pod Security di default. Le
+  NetworkPolicy del chart restano spente, perché flannel non le applica.
+- Segreti: `social-media-reuploader-secret` (token del bot),
   `social-media-reuploader-gui-secret` (`SECRET_KEY` e le impostazioni
-  `OAUTH_*`), entrambi cifrati con SOPS.
+  `OAUTH_*`) e `social-media-reuploader-vpn` (il file WireGuard, chiave
+  `wg0.conf`, letto all'avvio del pod: dopo una modifica va riavviato il
+  Deployment), tutti cifrati con SOPS. La VPN ha una sua chiave WireGuard,
+  diversa da quella del gluetun di Transmission: due tunnel con la stessa
+  chiave si rubano la sessione a vicenda.
 - Dati: il database SQLite `social-media-reuploader-data` su `nfs-flash`,
   creato dal chart con `helm.sh/resource-policy: keep`. Bot e GUI girano
   sullo stesso nodo. Il database usa il rollback journal

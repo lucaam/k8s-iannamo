@@ -4,5 +4,6 @@ resources:
   - namespace.yaml
   - oci-repository.yaml
   - secret-social-media-reuploader.sops.yaml
+  - secret-social-media-reuploader-vpn.sops.yaml
   - helm-release.yaml
   - httproute.yaml

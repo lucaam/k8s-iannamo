@@ -233,9 +233,19 @@ and a hand-written `Endpoints` object point Traefik at that host.
   the release that matches the image tag; the `OCIRepository` accepts only
   charts signed by the release workflow. Renovate proposes chart and image
   together.
-- Secrets: `social-media-reuploader-secret` (bot token) and
+- Downloads go through a VPN (the chart's `vpn.mode: proxy`): a wireproxy
+  native sidecar opens a userspace WireGuard tunnel to ProtonVPN and serves an
+  HTTP proxy on the pod loopback, which yt-dlp uses (`YTDLP_PROXY`). Telegram
+  traffic stays direct. The sidecar needs no privileges, so the namespace
+  keeps the default Pod Security level. The chart's NetworkPolicies stay off,
+  because flannel does not enforce them.
+- Secrets: `social-media-reuploader-secret` (bot token),
   `social-media-reuploader-gui-secret` (`SECRET_KEY` and the `OAUTH_*`
-  settings), both encrypted with SOPS.
+  settings) and `social-media-reuploader-vpn` (the WireGuard file, key
+  `wg0.conf`, read when the pod starts: restart the Deployment after changing
+  it), all encrypted with SOPS. The VPN uses its own WireGuard key, not the
+  one of Transmission's gluetun: two tunnels with the same key take the
+  session from each other.
 - Data: the SQLite database `social-media-reuploader-data` on `nfs-flash`,
   created by the chart with `helm.sh/resource-policy: keep`. Bot and GUI run
   on the same node. The database uses a rollback journal
