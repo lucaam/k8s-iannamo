@@ -42,7 +42,7 @@ spec:
     image:
       repository: ghcr.io/lucaam/social-media-reuploader
       # Same release as the chart (oci-repository.yaml); the GUI uses the same image.
-      tag: "0.13.0@sha256:775c99a92279859ddb412ac920704084a6c2787faf9482fe0e8b78b4b9a22cb0"
+      tag: "0.14.0@sha256:5a01eac1c23eefcb5fedaffb2e49cb092a9a44bb8b02038f8d434dd6cb92e25a"
     # Overrides the resources of the chart's resourceProfile (medium), which also
     # sets a 1 CPU limit. No CPU limit on purpose: it throttled video processing.
     # The profile still sizes the /tmp emptyDir (4Gi) and the grace period (180 s).
