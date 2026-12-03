@@ -87,3 +87,16 @@ spec:
     metrics:
       serviceMonitor:
         enabled: true
+    # Downloads (yt-dlp, through YTDLP_PROXY) leave through a ProtonVPN
+    # WireGuard tunnel: wireproxy runs as a native sidecar with an HTTP proxy
+    # on the pod loopback. Telegram traffic stays direct. The sidecar is
+    # unprivileged, so the namespace keeps the default Pod Security level.
+    # No NetworkPolicy: flannel does not enforce them, and in proxy mode the
+    # chart only offers the ingress one.
+    vpn:
+      enabled: true
+      mode: proxy
+      proxy:
+        # WireGuard file (wg-quick format) under the key wg0.conf. It is read
+        # when the pod starts: restart the Deployment after changing it.
+        existingSecret: social-media-reuploader-vpn
