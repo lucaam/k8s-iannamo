@@ -36,7 +36,7 @@ spec:
     image:
       registry: docker.io
       repository: wordpress
-      tag: "7.1.5-php8.3-apache"
+      tag: "7.1.5-php8.3-apache@sha256:5514072bf6fadd563e98959724880fbc0afb99455a8644e878d373aabf7706d5"
       pullPolicy: IfNotPresent
 
     podSecurityContext:
