@@ -4,3 +4,4 @@ kind: Kustomization
 namespace: kube-system
 resources:
   - coredns-config.yaml
+  - route-cache-guard.yaml
