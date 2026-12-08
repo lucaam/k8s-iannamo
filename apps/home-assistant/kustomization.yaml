@@ -4,6 +4,7 @@ resources:
   - namespace.yaml
   - helm-repository.yaml
   - helm-release.yaml
+  - database.yaml
   - httproute.yaml
   - middleware-authentik.yaml
   - code-server.yaml
