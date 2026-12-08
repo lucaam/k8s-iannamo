@@ -1,0 +1,43 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: home-assistant-pg
+  namespace: home-assistant
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  # Recorder database for Home Assistant. It replaces the 2 GB SQLite file on
+  # NFS (home-assistant_v2.db), whose page-by-page reads over the network made
+  # history queries and Area Occupancy analysis slow. Postgres keeps its hot
+  # pages in shared_buffers, so most reads never touch NFS.
+  # One instance: the recorder buffers events while the database restarts, and
+  # losing a few minutes of history is acceptable; a replica would double RAM
+  # and storage for little gain.
+  instances: 1
+  primaryUpdateStrategy: unsupervised
+  # Home Assistant is homelab-critical and stalls without its recorder.
+  priorityClassName: homelab-critical
+  # Sized from the immich-pg/teslamate-db instances (~220Mi working set, ~5m
+  # CPU) plus a larger shared_buffers. No CPU limit: bursty history queries
+  # must not be throttled.
+  resources:
+    requests:
+      cpu: 50m
+      memory: 384Mi
+    limits:
+      memory: 1Gi
+  postgresql:
+    parameters:
+      shared_buffers: 256MB
+      max_connections: "50"
+  # No bootstrap secret: CNPG generates home-assistant-pg-app (username,
+  # password, uri), which the HelmRelease reads into HA_DB_URL.
+  bootstrap:
+    initdb:
+      database: homeassistant
+      owner: homeassistant
+  monitoring:
+    enablePodMonitor: true
+  storage:
+    storageClass: nfs-flash   # explicit: the cluster has no default StorageClass
+    size: 10Gi

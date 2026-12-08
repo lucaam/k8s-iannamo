@@ -48,7 +48,18 @@ spec:
       # Overrides the image tag whose default is the chart appVersion.
       tag: "2026.12.1@sha256:fabc5f84d03dec802ed41cf744f6b66440d5b02a93ab5760d30e6b18d0abd630"
     # Environment variables
-    env: []
+    env:
+      # Recorder database URL from the secret CNPG generates for
+      # home-assistant-pg (database.yaml). configuration.yaml reads it with
+      # `db_url: !env_var HA_DB_URL` once the history has been migrated; until
+      # then the recorder stays on SQLite. Optional so the pod starts even
+      # before CNPG has created the secret.
+      - name: HA_DB_URL
+        valueFrom:
+          secretKeyRef:
+            name: home-assistant-pg-app
+            key: uri
+            optional: true
     # Use environment variables from ConfigMaps or Secrets
     envFrom: []
 
