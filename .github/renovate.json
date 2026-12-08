@@ -96,6 +96,16 @@
       "labels": ["automerge", "docker"]
     },
     {
+      "description": "Docker: digest updates (same tag, rebuilt image) and digest pinning automerge after 3 days. Without this rule they matched no automerge rule and waited for a manual merge (#455, #472, #479). GHCR publishes no tag timestamps, so timestamp-optional lets those through instead of leaving them pending forever. The critical, infrastructure, stateful and per-app rules below still override this",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "automerge": true,
+      "automergeType": "pr",
+      "minimumReleaseAge": "3 days",
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "labels": ["automerge", "docker"]
+    },
+    {
       "description": "Docker: major requires review",
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["major"],
@@ -112,6 +122,18 @@
         "ghcr.io/cloudnative-pg/postgresql",
         "ghcr.io/tensorchord/cloudnative-vectorchord",
         "tensorchord/cloudnative-vectorchord"
+      ],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "MariaDB server image: never propose a major upgrade. The shop database runs the 11.8 LTS with MARIADB_AUTO_UPGRADE, so a major bump such as #456 (11.8 -> 13) rewrites the data directory on the first start and cannot be rolled back. It needs a planned change with a fresh dump. Digest and minor/patch updates within the major still flow",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "mariadb",
+        "library/mariadb",
+        "docker.io/mariadb",
+        "docker.io/library/mariadb"
       ],
       "matchUpdateTypes": ["major"],
       "enabled": false
@@ -273,6 +295,16 @@
       "matchUpdateTypes": ["major"],
       "automerge": false,
       "labels": ["needs-review", "ci"]
+    },
+    {
+      "description": "Tools in mise.toml (CI and local runs only, nothing reaches the cluster): automerge minor/patch once 3 days old. Without this rule they matched no automerge rule and waited for a manual merge (#468, #469, #482). flux2 stays disabled by the rule above and is excluded here too; majors keep the default (manual review)",
+      "matchManagers": ["mise"],
+      "matchPackageNames": ["!flux2"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "automergeType": "pr",
+      "minimumReleaseAge": "3 days",
+      "labels": ["automerge", "ci"]
     }
   ]
 }
