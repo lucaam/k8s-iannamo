@@ -103,7 +103,8 @@ spec:
       homeassistant:
         enabled: true
         discovery_topic: "homeassistant"
-        status_topic: "hass/status"
+        # Must match the Home Assistant MQTT birth topic (HA default), so Z2M republishes device states after an HA restart.
+        status_topic: "homeassistant/status"
         legacy_entity_attributes: true
         legacy_triggers: false
       # -- Optional: allow new devices to join.
