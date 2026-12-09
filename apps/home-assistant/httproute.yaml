@@ -18,6 +18,24 @@ spec:
       backendRefs:
         - name: home-assistant
           port: 8080
+    # Tesla Fleet API: Tesla fetches the public key of the tesla_fleet
+    # integration from this well-known path when the domain is registered.
+    # HA cannot serve /.well-known/ itself, so the path is rewritten to the
+    # copy in /config/www/tesla/, which HA serves under /local/ without auth.
+    # The private key (/config/tesla_fleet.key) is outside www/.
+    - matches:
+        - path:
+            type: Exact
+            value: /.well-known/appspecific/com.tesla.3p.public-key.pem
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /local/tesla/com.tesla.3p.public-key.pem
+      backendRefs:
+        - name: home-assistant
+          port: 8080
 ---
 # code-server (code-server.yaml), behind Authentik forward auth: Authentik
 # is the only login.
