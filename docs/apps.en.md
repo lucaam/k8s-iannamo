@@ -24,6 +24,7 @@ repeat version numbers.
 | [External services](#external-services) | `external-services` | `homelab.${DOMAIN}` | Authentik forward auth |
 | [TREK](#trek) | `trek` | `trek.${DOMAIN}` | Authentik OIDC |
 | [social-media-reuploader](#social-media-reuploader) | `social-media-reuploader` | `social-media-reuploader.${DOMAIN}` | OAuth |
+| [ikea-scraper](#ikea-scraper) | `ikea-scraper` | `ikea-scraper.${DOMAIN}` | OAuth |
 | [Merlo Fiorillo shop](#merlofiorillo-shop) | `merlofiorillo-shop` | `shop.merlofiorillo.it` | WordPress |
 | [SoulSync](#music) | `media` | `soulsync.${DOMAIN}` | Authentik forward auth, then its own |
 | [slskd](#music) | `media` | `slskd.${DOMAIN}` | Authentik forward auth, then its own |
@@ -254,6 +255,29 @@ and a hand-written `Endpoints` object point Traefik at that host.
 - Upgrades use client-side apply (`upgrade.serverSideApply: disabled`): the
   bot Deployment uses the Recreate strategy, which server-side apply cannot
   switch to from the defaulted RollingUpdate.
+
+### ikea-scraper { #ikea-scraper }
+
+- A scanner that watches the IKEA second-hand offers ("Circular") of the
+  chosen stores and sends a Telegram message, from its own bot, when a watched
+  product shows up or gets cheaper, plus an admin GUI at
+  `ikea-scraper.${DOMAIN}` with Authentik OAuth login (redirect URI
+  `https://ikea-scraper.${DOMAIN}/auth`; members of `monitoring admins` are
+  GUI administrators). Watched products, stores and Telegram recipients are
+  managed in the GUI and stored in the database, not in Git.
+- The chart is the signed OCI chart that every release of
+  [lucaam/ikea_scraper](https://github.com/lucaam/ikea_scraper) publishes
+  (`oci://ghcr.io/lucaam/charts/ikea-scraper`), pinned to the release that
+  matches the image tag; the `OCIRepository` accepts only charts signed by
+  the release workflow. Renovate proposes chart and image together.
+- Secrets: `ikea-scraper-telegram` (bot token, scanner only) and
+  `ikea-scraper-gui` (`SECRET_KEY` and the `OAUTH_*` settings), encrypted
+  with SOPS. There is no `ADMIN_TOKEN`: the GUI accepts only the OAuth login.
+- Data: the SQLite database `ikea-scraper-data` on `nfs-flash`, created by
+  the chart with `helm.sh/resource-policy: keep`, with a rollback journal
+  (`SQLITE_JOURNAL_MODE: delete`) as for social-media-reuploader. The scanner
+  runs one replica with the Recreate strategy, and the GUI is scheduled on its
+  node. Gatus checks the scanner's `/health`.
 
 ### Merlo Fiorillo shop { #merlofiorillo-shop }
 

@@ -120,6 +120,7 @@ spec:
 | `traefik.${DOMAIN}` | IngressRoute del chart di Traefik | forward auth |
 | `trek.${DOMAIN}` | `trek/trek` | OIDC |
 | `social-media-reuploader.${DOMAIN}` | `social-media-reuploader/social-media-reuploader-gui` | OAuth |
+| `ikea-scraper.${DOMAIN}` | `ikea-scraper/ikea-scraper-gui` (creata dal chart) | OAuth |
 | `shop.merlofiorillo.it` | `merlofiorillo-shop/wordpress`, su `websecure-merlofiorillo-shop` | login di WordPress; installer bloccato |
 | `soulsync.${DOMAIN}` | `media/soulsync` | forward auth |
 | `slskd.${DOMAIN}` | `media/slskd` | forward auth |

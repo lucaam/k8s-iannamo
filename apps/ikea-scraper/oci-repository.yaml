@@ -1,0 +1,23 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: ikea-scraper
+  namespace: flux-system
+spec:
+  interval: 1h
+  # Chart published by every release, with the same version as its image (the
+  # chart in the Git repository has the placeholder 0.0.0).
+  url: oci://ghcr.io/lucaam/charts/ikea-scraper
+  ref:
+    # Keep it in step with image.tag in helm-release.yaml.
+    tag: 1.0.0
+    digest: sha256:96bda530b3df9cdc17690a7ea6f42883e82999c8d8cc0451d5d7495030bd3d4d
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+  # Accept only charts signed (cosign keyless) by the release workflow on main.
+  verify:
+    provider: cosign
+    matchOIDCIdentity:
+      - issuer: ^https://token\.actions\.githubusercontent\.com$
+        subject: ^https://github\.com/lucaam/ikea_scraper/\.github/workflows/release\.yml@refs/heads/main$

@@ -201,6 +201,13 @@
       "labels": ["needs-review"]
     },
     {
+      "description": "ikea-scraper: the OCI chart and the image (same release version) move together, reviewed by hand",
+      "matchFileNames": ["apps/ikea-scraper/**"],
+      "groupName": "ikea-scraper",
+      "automerge": false,
+      "labels": ["needs-review"]
+    },
+    {
       "description": "matter-js/matterjs-server is hosted on GHCR, not Docker Hub. Lookup there and skip digest pinning.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["matter-js/matterjs-server"],
