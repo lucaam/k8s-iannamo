@@ -72,16 +72,16 @@ substitution leaves it to the CSI driver. As a consequence:
 | `reclaimPolicy: Retain` | deleting a PVC deletes its files | both StorageClasses |
 | `kustomize.toolkit.fluxcd.io/prune: disabled` | Flux deletes an object that was removed from Git | PVCs and Namespaces of stateful apps, CloudNativePG clusters in Git, CRDs |
 | `deletionPolicy: Orphan` | deleting a Flux Kustomization deletes everything it applied | `secrets`, `infrastructure`, `apps` |
-| `helm.sh/resource-policy: keep` | Helm deletes the PVCs it created when the release is removed | `mosquitto-data`, `social-media-reuploader-data`, and the data kept from TeslaMate |
+| `helm.sh/resource-policy: keep` | Helm deletes the PVCs it created when the release is removed | `mosquitto-data`, `social-media-reuploader-data`, `ikea-scraper-data`, and the data kept from TeslaMate |
 | CI data guard | a pull request removes PVCs, Namespaces, CloudNativePG clusters or HelmReleases, or changes a volume | `render` job of `ci.yaml`; the `allow-destructive` label turns it into a warning |
 
 What protects a PVC depends on what creates it:
 
 - **Flux**, from a `pvc.yaml`: the prune annotation. CI warns when it is
   missing.
-- **A Helm chart template** (`mosquitto-data`, `social-media-reuploader-data`):
-  Helm deletes it with the release, unless it carries
-  `helm.sh/resource-policy: keep`; today both of them do.
+- **A Helm chart template** (`mosquitto-data`, `social-media-reuploader-data`,
+  `ikea-scraper-data`): Helm deletes it with the release, unless it carries
+  `helm.sh/resource-policy: keep`; today all of them do.
 - **A StatefulSet volume claim template** (Home Assistant, Matter Server,
   Zigbee2MQTT, the PostgreSQL of Authentik, Prometheus, Alertmanager):
   Kubernetes keeps these PVCs when the StatefulSet is deleted.
@@ -116,6 +116,7 @@ are kept until the date in `.github/ci/retention.yaml` (see
 | `merlofiorillo-shop` | `wordpress-data` | `nfs-spacex` | 20Gi | RWX | Flux |
 | `mqtt` | `mosquitto-data` | `nfs-spacex` | 1Gi | RWX | Helm chart, with `keep` |
 | `prometheus` | Prometheus and Alertmanager data | `nfs-flash` | 20Gi, 2Gi | RWO | StatefulSet (operator) |
+| `ikea-scraper` | `ikea-scraper-data` | `nfs-flash` | 1Gi | RWO | Helm chart, with `keep` |
 | `social-media-reuploader` | `social-media-reuploader-data` | `nfs-flash` | 1Gi | RWO | Helm chart, with `keep` |
 | `teslamate` | `teslamate-db-1`, `teslamate-db-2` | `nfs-flash` | 5Gi each | RWO | retained: CloudNativePG cluster, hibernated |
 | `teslamate` | `teslamate-grafana` | `nfs-flash` | 1Gi | RWX | retained: former Helm chart PVC, with `keep` |
