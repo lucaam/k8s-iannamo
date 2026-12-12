@@ -12,6 +12,13 @@
   "automergeStrategy": "squash",
   "separateMajorMinor": true,
 
+  "logLevelRemap": [
+    {
+      "matchMessage": "/Some .+ did not have a releaseTimestamp, but as we're running with minimumReleaseAgeBehaviour=timestamp-optional, proceeding/",
+      "newLogLevel": "info"
+    }
+  ],
+
   "ignorePaths": [
     "**/node_modules/**",
     "**/bower_components/**",
