@@ -11,7 +11,7 @@ spec:
   chart:
     spec:
       chart: home-assistant
-      version: "0.3.94"
+      version: "0.3.95"
       sourceRef:
         kind: HelmRepository
         name: home-assistant
@@ -46,7 +46,7 @@ spec:
       # Image pull policy
       pullPolicy: IfNotPresent
       # Overrides the image tag whose default is the chart appVersion.
-      tag: "2026.12.1@sha256:fabc5f84d03dec802ed41cf744f6b66440d5b02a93ab5760d30e6b18d0abd630"
+      tag: "2026.12.2@sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d"
     # Environment variables
     env:
       # Recorder database URL from the secret CNPG generates for
