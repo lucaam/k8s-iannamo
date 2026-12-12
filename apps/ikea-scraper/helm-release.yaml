@@ -1,0 +1,94 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ikea-scraper
+  namespace: ikea-scraper
+spec:
+  interval: 5m
+  timeout: 10m
+  # The OCI chart of oci-repository.yaml.
+  chartRef:
+    kind: OCIRepository
+    name: ikea-scraper
+    namespace: flux-system
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  # The chart has no value for the priority class.
+  postRenderers:
+    - kustomize:
+        patches:
+          # Background work: it can wait and never preempts other pods
+          # (see infrastructure/priority-classes).
+          - target:
+              group: apps
+              kind: Deployment
+              labelSelector: app.kubernetes.io/instance=ikea-scraper
+            patch: |
+              - op: add
+                path: /spec/template/spec/priorityClassName
+                value: homelab-low
+  # The release name equals the chart name, so the resources are named
+  # ikea-scraper, ikea-scraper-gui, ikea-scraper-data, ikea-scraper-sa
+  # without fullnameOverride.
+  values:
+    image:
+      repository: ghcr.io/lucaam/ikea_scraper
+      # Same release as the chart (oci-repository.yaml); the GUI uses the same image.
+      tag: "1.0.0@sha256:3060f5c798df08800c1ca75aa25a1b30f9e26dfb88f42de7bbab190ecb04f93a"
+    # Requests from the chart defaults, no CPU limit (docs/infrastructure.md):
+    # cpu: null drops the chart's 500m limit. Revisit after a week of usage.
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        cpu: null
+        memory: 256Mi
+    guiResources:
+      requests:
+        cpu: 10m
+        memory: 96Mi
+      limits:
+        cpu: null
+        memory: 256Mi
+    # Telegram bot token (key TELEGRAM_BOT_TOKEN), scanner only.
+    secret:
+      name: ikea-scraper-telegram
+    env:
+      # The database is on NFS (nfs-flash): WAL, the default, needs a local
+      # filesystem. Rollback journal with synchronous=FULL; rendered for both
+      # the scanner and the GUI.
+      SQLITE_JOURNAL_MODE: delete
+    gui:
+      # SECRET_KEY and the Authentik OAuth client (OAUTH_CLIENT_ID,
+      # OAUTH_CLIENT_SECRET, OAUTH_SERVER_METADATA_URL, OAUTH_ADMIN_GROUPS),
+      # from secret-ikea-scraper.sops.yaml. No ADMIN_TOKEN: OAuth login only.
+      existingSecret: ikea-scraper-gui
+      env:
+        # Served only over HTTPS through the Traefik gateway.
+        SESSION_COOKIE_SECURE: true
+        # Must match the redirect URI of the Authentik provider.
+        OAUTH_REDIRECT_URI: "https://ikea-scraper.${DOMAIN}/auth"
+    # The chart annotates the claim with helm.sh/resource-policy: keep.
+    # Storage class and size cannot change in place.
+    db:
+      pvc:
+        enabled: true
+        storageClass: nfs-flash
+        size: 1Gi
+    # HTTPRoute to the GUI (ikea-scraper-gui:8081). The scanner Service
+    # (/health, /metrics) stays cluster-internal.
+    gatewayApi:
+      enabled: true
+      gatewayName: traefik-gateway
+      gatewayNamespace: traefik
+      sectionName: websecure
+      hosts:
+        - "ikea-scraper.${DOMAIN}"
+    metrics:
+      serviceMonitor:
+        enabled: true

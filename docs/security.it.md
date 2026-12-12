@@ -81,7 +81,7 @@ Authentik è l'identity provider, su `auth.${DOMAIN}`:
 |---|---|---|
 | OIDC | l'app è un client OIDC di Authentik, issuer `https://auth.${DOMAIN}/application/o/<slug>/`; client ID e secret stanno in Secret SOPS | Grafana, Gatus, TREK |
 | Forward auth | Traefik interroga l'outpost di Authentik prima di inoltrare una richiesta, vedi [Rete](networking.md#forward-auth) | Prometheus, dashboard di Traefik, code-server, `homelab.${DOMAIN}` |
-| Login proprio | l'app gestisce l'autenticazione da sola | Home Assistant, Immich, social-media-reuploader (con un proprio client OAuth) |
+| Login proprio | l'app gestisce l'autenticazione da sola | Home Assistant, Immich, social-media-reuploader e ikea-scraper (ognuno con un proprio client OAuth) |
 | Utenti MQTT | file di password dal Secret `mqtt-auth` | Mosquitto |
 | Nessuna | raggiungibile su un IP in LAN senza autenticazione | frontend di Zigbee2MQTT, API del Matter Server, porte delle metriche di Immich |
 

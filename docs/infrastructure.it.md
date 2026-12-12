@@ -50,8 +50,8 @@ convergono. Le versioni dei chart sono fissate in ogni `helm-release.yaml`.
 - `homelab-critical`: Traefik, Home Assistant, Matter Server, Zigbee2MQTT,
   Mosquitto, Authentik (server, worker e PostgreSQL), l'operatore
   CloudNativePG e il database di Immich.
-- `homelab-low`: code-server, il machine learning di Immich e
-  social-media-reuploader.
+- `homelab-low`: code-server, il machine learning di Immich,
+  social-media-reuploader e ikea-scraper.
 - Il default globale si applica quando un pod viene creato, quindi i pod più
   vecchi restano a priorità 0 finché non vengono ricreati.
 - `value` e `preemptionPolicy` non si possono modificare sul posto: cambiarli
