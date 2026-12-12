@@ -72,7 +72,7 @@ sostituzione di Flux lo lasci al driver CSI. Di conseguenza:
 | `reclaimPolicy: Retain` | che cancellare un PVC ne cancelli i file | entrambe le StorageClass |
 | `kustomize.toolkit.fluxcd.io/prune: disabled` | che Flux cancelli un oggetto rimosso da Git | PVC e Namespace delle app con stato, cluster CloudNativePG in Git, CRD |
 | `deletionPolicy: Orphan` | che cancellare una Kustomization di Flux cancelli tutto ciò che aveva applicato | `secrets`, `infrastructure`, `apps` |
-| `helm.sh/resource-policy: keep` | che Helm cancelli i PVC creati da lui quando la release viene rimossa | `mosquitto-data`, `social-media-reuploader-data`, e i dati conservati di TeslaMate |
+| `helm.sh/resource-policy: keep` | che Helm cancelli i PVC creati da lui quando la release viene rimossa | `mosquitto-data`, `social-media-reuploader-data`, `ikea-scraper-data`, e i dati conservati di TeslaMate |
 | data guard della CI | che una pull request rimuova PVC, Namespace, cluster CloudNativePG o HelmRelease, o modifichi un volume | job `render` di `ci.yaml`; la label `allow-destructive` lo trasforma in un warning |
 
 Cosa protegge un PVC dipende da chi lo crea:
@@ -80,9 +80,9 @@ Cosa protegge un PVC dipende da chi lo crea:
 - **Flux**, da un `pvc.yaml`: l'annotazione di prune. La CI avvisa quando
   manca.
 - **Un template di un chart Helm** (`mosquitto-data`,
-  `social-media-reuploader-data`): Helm lo cancella insieme alla release, a
-  meno che non abbia `helm.sh/resource-policy: keep`; oggi ce l'hanno
-  entrambi.
+  `social-media-reuploader-data`, `ikea-scraper-data`): Helm lo cancella
+  insieme alla release, a meno che non abbia `helm.sh/resource-policy: keep`;
+  oggi ce l'hanno tutti.
 - **Un volume claim template di uno StatefulSet** (Home Assistant, Matter
   Server, Zigbee2MQTT, il PostgreSQL di Authentik, Prometheus, Alertmanager):
   Kubernetes mantiene questi PVC quando lo StatefulSet viene cancellato.
@@ -117,6 +117,7 @@ e si conservano fino alla data indicata in `.github/ci/retention.yaml` (vedi
 | `merlofiorillo-shop` | `wordpress-data` | `nfs-spacex` | 20Gi | RWX | Flux |
 | `mqtt` | `mosquitto-data` | `nfs-spacex` | 1Gi | RWX | chart Helm, con `keep` |
 | `prometheus` | dati di Prometheus e Alertmanager | `nfs-flash` | 20Gi, 2Gi | RWO | StatefulSet (operatore) |
+| `ikea-scraper` | `ikea-scraper-data` | `nfs-flash` | 1Gi | RWO | chart Helm, con `keep` |
 | `social-media-reuploader` | `social-media-reuploader-data` | `nfs-flash` | 1Gi | RWO | chart Helm, con `keep` |
 | `teslamate` | `teslamate-db-1`, `teslamate-db-2` | `nfs-flash` | 5Gi ciascuno | RWO | conservati: cluster CloudNativePG in ibernazione |
 | `teslamate` | `teslamate-grafana` | `nfs-flash` | 1Gi | RWX | conservato: ex PVC del chart Helm, con `keep` |

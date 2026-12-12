@@ -159,7 +159,7 @@ it tracks.
 | Authentik, CloudNativePG, Flux, Traefik | always review |
 | cert-manager, MetalLB, csi-driver-nfs, kube-prometheus-stack, Gateway API | always review |
 | Immich, paperless-ngx (data migrations) | always review |
-| TREK and social-media-reuploader: chart and image in one pull request | always review |
+| TREK, social-media-reuploader and ikea-scraper: chart and image in one pull request | always review |
 
 ## Rolling back { #rollback }
 

@@ -348,6 +348,20 @@ data:
           target_namespace: "media"
 
       # ========================================
+      # 🛒 IKEA SCRAPER
+      # ========================================
+      # 200 while the scanner loop makes progress (heartbeat and database).
+      - name: "IKEA Scraper"
+        group: "IKEA Scraper"
+        url: "http://ikea-scraper.ikea-scraper.svc.cluster.local/health"
+        interval: 5m
+        conditions:
+          - "[STATUS] == 200"
+        extra-labels:
+          severity: "warning"
+          target_namespace: "ikea-scraper"
+
+      # ========================================
       # ☸️ KUBERNETES CORE
       # ========================================
       # - name: "Kubernetes API"

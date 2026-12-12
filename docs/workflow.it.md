@@ -163,7 +163,7 @@ tutto ciò che segue.
 | Authentik, CloudNativePG, Flux, Traefik | sempre revisione |
 | cert-manager, MetalLB, csi-driver-nfs, kube-prometheus-stack, Gateway API | sempre revisione |
 | Immich, paperless-ngx (migrazioni dei dati) | sempre revisione |
-| TREK e social-media-reuploader: chart e immagine nella stessa pull request | sempre revisione |
+| TREK, social-media-reuploader e ikea-scraper: chart e immagine nella stessa pull request | sempre revisione |
 
 ## Tornare indietro { #rollback }
 
