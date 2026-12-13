@@ -237,6 +237,14 @@ verso quell'host.
   GUI di amministrazione su `social-media-reuploader.${DOMAIN}` con login
   OAuth tramite Authentik (redirect URI
   `https://social-media-reuploader.${DOMAIN}/auth`).
+- Controllo degli accessi (dalla v0.15.0): i nuovi utenti privati e i nuovi
+  gruppi aspettano l'approvazione di un admin (il default dell'app,
+  `approval`). Le chat che usavano il bot prima dell'upgrade sono state
+  autorizzate dalla migrazione del database (`preexisting` nella console).
+  Gli admin del bot non stanno in Git: si abbinano dalla console
+  (*Autorizzazioni*, codice di abbinamento, poi `/abbina <codice>` in una
+  chat privata con il bot) e ricevono le richieste di accesso su Telegram. I
+  criteri si cambiano dalla console o con `/criteri` e restano nel database.
 - Il chart è il chart OCI firmato che ogni release di
   [lucaam/social-media-reuploader](https://github.com/lucaam/social-media-reuploader)
   pubblica (`oci://ghcr.io/lucaam/charts/social-media-reuploader`), fissato

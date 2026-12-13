@@ -62,6 +62,12 @@ spec:
       # filesystem. Rollback journal with synchronous=FULL; rendered for both
       # the bot and the GUI.
       SQLITE_JOURNAL_MODE: delete
+      # Access control (since v0.15.0): ACCESS_PRIVATE_POLICY and
+      # ACCESS_GROUP_POLICY stay at the app default, approval. They are only
+      # defaults: the console and /criteri store the policy in the database.
+      # No BOT_ADMIN_IDS in Git: bot admins pair from the console
+      # (Autorizzazioni, pairing code, then /abbina <code> in a private chat
+      # with the bot) and are kept in the database.
     gui:
       existingSecret: social-media-reuploader-gui-secret
       env:

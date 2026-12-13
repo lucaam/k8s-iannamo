@@ -228,6 +228,14 @@ and a hand-written `Endpoints` object point Traefik at that host.
   (any site supported by yt-dlp) and posts the files back, plus an admin GUI
   at `social-media-reuploader.${DOMAIN}` with Authentik OAuth login (redirect
   URI `https://social-media-reuploader.${DOMAIN}/auth`).
+- Access control (since v0.15.0): new private users and new groups wait for
+  an admin's approval (the app default, `approval`). The chats that had used
+  the bot before the upgrade were authorised by the database migration
+  (`preexisting` in the console). Bot admins are not in Git: they pair from
+  the console (*Autorizzazioni*, pairing code, then `/abbina <code>` in a
+  private chat with the bot) and get the access requests on Telegram. The
+  policies are changed in the console or with `/criteri`, and are stored in
+  the database.
 - The chart is the signed OCI chart that every release of
   [lucaam/social-media-reuploader](https://github.com/lucaam/social-media-reuploader)
   publishes (`oci://ghcr.io/lucaam/charts/social-media-reuploader`), pinned to
