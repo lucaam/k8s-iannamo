@@ -42,7 +42,7 @@ spec:
     image:
       repository: ghcr.io/lucaam/social-media-reuploader
       # Same release as the chart (oci-repository.yaml); the GUI uses the same image.
-      tag: "0.14.0@sha256:5a01eac1c23eefcb5fedaffb2e49cb092a9a44bb8b02038f8d434dd6cb92e25a"
+      tag: "0.15.0@sha256:dada71e1f30db230420395689b912754727fe16300dceeeaea2d76c92d255918"
     # Overrides the resources of the chart's resourceProfile (medium), which also
     # sets a 1 CPU limit. No CPU limit on purpose: it throttled video processing.
     # The profile still sizes the /tmp emptyDir (4Gi) and the grace period (180 s).
@@ -62,6 +62,12 @@ spec:
       # filesystem. Rollback journal with synchronous=FULL; rendered for both
       # the bot and the GUI.
       SQLITE_JOURNAL_MODE: delete
+      # Access control (since v0.15.0): ACCESS_PRIVATE_POLICY and
+      # ACCESS_GROUP_POLICY stay at the app default, approval. They are only
+      # defaults: the console and /criteri store the policy in the database.
+      # No BOT_ADMIN_IDS in Git: bot admins pair from the console
+      # (Autorizzazioni, pairing code, then /abbina <code> in a private chat
+      # with the bot) and are kept in the database.
     gui:
       existingSecret: social-media-reuploader-gui-secret
       env:
