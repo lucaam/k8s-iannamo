@@ -107,6 +107,17 @@ spec:
         status_topic: "homeassistant/status"
         legacy_entity_attributes: true
         legacy_triggers: false
+      # Since Zigbee2MQTT 2.0 availability is off unless enabled: true; the chart only sets the timeouts.
+      # Without it a device that stops answering (a bulb switched off at the wall, a sensor with a dead
+      # battery) stays available in Home Assistant with its last state, and automations act on it.
+      availability:
+        enabled: true
+        # Routers (mains powered) are pinged after this many minutes without messages.
+        active:
+          timeout: 10
+        # End devices (battery) are marked offline after this many minutes without messages.
+        passive:
+          timeout: 1500
       # -- Optional: allow new devices to join.
       permit_join: false
       timezone: Europe/Rome
