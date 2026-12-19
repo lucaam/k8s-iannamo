@@ -117,6 +117,14 @@ spec:
           hostPathType: Directory
           globalMounts:
             - path: /dev/dri
+        # Since v4 the server expects /cache (see the v4 migration guide).
+        # It holds downloaded data that can be fetched again, and v4.0.0
+        # does not use it yet. An emptyDir keeps it on the node's disk.
+        # Move it to a PVC when a feature starts to depend on it.
+        cache:
+          type: emptyDir
+          globalMounts:
+            - path: /cache
 
       service:
         main:
