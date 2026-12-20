@@ -20,6 +20,17 @@ spec:
   install:
     crds: Skip
   values:
+    # --- IMAGE ---
+    # Chart 42.4.3 is the last 42.x release and ships Traefik v3.7.20.
+    # Chart 43 (Traefik 3.8) waits for traefik/traefik#14386 (#408), so the
+    # image is pinned here to get the v3.7.x security fixes. Renovate keeps it
+    # below 3.8 (see .github/renovate.json). Remove this block when chart 43
+    # is merged, so that the chart picks its own Traefik version again.
+    image:
+      registry: docker.io
+      repository: traefik
+      tag: v3.7.23@sha256:a403779c9b2fccbfb5f23155847e2d9ba316f452b695ca7652fb7598c442c502
+
     # --- LOGGING ---
     log:
       level: WARN

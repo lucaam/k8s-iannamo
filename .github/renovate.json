@@ -157,10 +157,17 @@
         "flux-operator",
         "fluxcd/flux2",
         "traefik",
-        "traefik/traefik"
+        "traefik/traefik",
+        "docker.io/traefik"
       ],
       "automerge": false,
       "labels": ["needs-review", "critical"]
+    },
+    {
+      "description": "Traefik image pinned in infrastructure/traefik/helm-release.yaml to get the v3.7.x security fixes on chart 42.4.3, the last 42.x release. Traefik 3.8 (chart 43, #408) waits for traefik/traefik#14386: a Gateway listener with a hostname hijacks IngressRoutes on the same entry point (421). Keep the image below 3.8 until then, and drop this rule together with the image pin when chart 43 is merged",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["docker.io/traefik"],
+      "allowedVersions": "<3.8.0"
     },
     {
       "description": "flux2 CLI in mise.toml: it must match the Flux running in the cluster (postBuild substitution in CI must behave like kustomize-controller), and the cluster Flux is not managed by Renovate (clusters/production/flux-system is ignored). Flux 2.9 needs Kubernetes >= 1.34.1 and 2.10 needs >= 1.35.2, while the cluster runs 1.31, so #441 (2.10.1) could not be merged. Bump it by hand in the same change that upgrades Flux in the cluster",
