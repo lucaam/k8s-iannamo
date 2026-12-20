@@ -8,3 +8,4 @@ resources:
   - cluster-issuer.yaml
   - certificate-wildcard.yaml
   - certificate-merlofiorillo-shop.yaml
+  - certificate-alexa.yaml

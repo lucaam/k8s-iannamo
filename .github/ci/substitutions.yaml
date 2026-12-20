@@ -5,6 +5,7 @@
 secrets:
   flux-system/cluster-vars:
     DOMAIN: ci.example.com
+    ALEXA_HOST: alexa.ci.example.org
   flux-system/telegram-credentials:
     TELEGRAM_BOT_TOKEN: "000000000:ci-placeholder-token"
 

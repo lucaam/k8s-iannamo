@@ -1,0 +1,18 @@
+# Hostname of the Alexa Smart Home endpoint of Home Assistant. It lives in a
+# separate Cloudflare zone, outside the wildcard certificate, because Bot
+# Fight Mode on the main zone challenges the AWS Lambda and cannot be skipped
+# per host or path. The cloudflare ClusterIssuer solves DNS-01 in that zone
+# too. The Secret lives in the traefik namespace, next to the Gateway
+# listener that uses it.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: alexa
+  namespace: traefik
+spec:
+  secretName: alexa-tls
+  issuerRef:
+    name: cloudflare
+    kind: ClusterIssuer
+  dnsNames:
+    - "${ALEXA_HOST}"
