@@ -65,3 +65,36 @@ spec:
       backendRefs:
         - name: code-server
           port: 8080
+---
+# Alexa Smart Home endpoint (Gateway listener websecure-alexa). Only the two
+# server-to-server calls of the official Alexa integration are routed: the
+# AWS Lambda posts directives to /api/alexa/smart_home, and Amazon exchanges
+# and refreshes the account-linking tokens at /auth/token. Every other path
+# gets a 404. The browser part of account linking (/auth/authorize) stays on
+# the main hostname. Cloudflare WAF rules on this hostname allow only these
+# paths, POST, from Amazon networks.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: home-assistant-alexa
+  namespace: home-assistant
+spec:
+  parentRefs:
+    - name: traefik-gateway
+      namespace: traefik
+      sectionName: websecure-alexa
+  hostnames:
+    - "${ALEXA_HOST}"
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /api/alexa/smart_home
+          method: POST
+        - path:
+            type: Exact
+            value: /auth/token
+          method: POST
+      backendRefs:
+        - name: home-assistant
+          port: 8080

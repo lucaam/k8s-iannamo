@@ -41,3 +41,20 @@ spec:
       - kind: Secret
         name: merlofiorillo-shop-tls
         namespace: traefik
+  # Alexa Smart Home endpoint of Home Assistant (certificate-alexa.yaml).
+  # Only the home-assistant namespace can attach routes to it.
+  - name: websecure-alexa
+    hostname: "${ALEXA_HOST}"
+    port: 8443
+    protocol: HTTPS
+    allowedRoutes:
+      namespaces:
+        from: Selector
+        selector:
+          matchLabels:
+            kubernetes.io/metadata.name: home-assistant
+    tls:
+      certificateRefs:
+      - kind: Secret
+        name: alexa-tls
+        namespace: traefik
