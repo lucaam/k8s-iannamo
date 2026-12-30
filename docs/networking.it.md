@@ -142,6 +142,7 @@ spec:
 | `trek.${DOMAIN}` | `trek/trek` | OIDC |
 | `social-media-reuploader.${DOMAIN}` | `social-media-reuploader/social-media-reuploader-gui` | OAuth |
 | `ikea-scraper.${DOMAIN}` | `ikea-scraper/ikea-scraper-gui` (creata dal chart) | OAuth |
+| `oilmillsoft.${DOMAIN}` | `oilmillsoft/oilmillsoft` | OIDC |
 | `shop.merlofiorillo.it` | `merlofiorillo-shop/wordpress`, su `websecure-merlofiorillo-shop` | login di WordPress; installer bloccato |
 | `soulsync.${DOMAIN}` | `media/soulsync` | forward auth |
 | `slskd.${DOMAIN}` | `media/slskd` | forward auth |

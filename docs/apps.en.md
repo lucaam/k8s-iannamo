@@ -25,6 +25,7 @@ repeat version numbers.
 | [TREK](#trek) | `trek` | `trek.${DOMAIN}` | Authentik OIDC |
 | [social-media-reuploader](#social-media-reuploader) | `social-media-reuploader` | `social-media-reuploader.${DOMAIN}` | OAuth |
 | [ikea-scraper](#ikea-scraper) | `ikea-scraper` | `ikea-scraper.${DOMAIN}` | OAuth |
+| [OilMillSoft](#oilmillsoft) (UAT) | `oilmillsoft` | `oilmillsoft.${DOMAIN}` | OIDC |
 | [Merlo Fiorillo shop](#merlofiorillo-shop) | `merlofiorillo-shop` | `shop.merlofiorillo.it` | WordPress |
 | [SoulSync](#music) | `media` | `soulsync.${DOMAIN}` | Authentik forward auth, then its own |
 | [slskd](#music) | `media` | `slskd.${DOMAIN}` | Authentik forward auth, then its own |
@@ -286,6 +287,38 @@ and a hand-written `Endpoints` object point Traefik at that host.
   (`SQLITE_JOURNAL_MODE: delete`) as for social-media-reuploader. The scanner
   runs one replica with the Recreate strategy, and the GUI is scheduled on its
   node. Gatus checks the scanner's `/health`.
+
+### OilMillSoft (UAT) { #oilmillsoft }
+
+- The olive mill management software
+  ([lucaam/oilmillsoft](https://github.com/lucaam/oilmillsoft)): Django on
+  daphne, Celery worker and beat, nginx with the SPA and the manual, and its
+  own Valkey. A UAT at `oilmillsoft.${DOMAIN}`, with test data.
+- The chart is the signed OCI chart of every release
+  (`oci://ghcr.io/lucaam/charts/oilmillsoft`), with the same version as the
+  three images; the `OCIRepository` accepts only charts signed by the release
+  workflow. Renovate proposes chart and images together. The deploy guide is
+  `docs/deploy/kubernetes.md` in the app repository.
+- The HTTPRoute sends every path to `oilmillsoft-web` (nginx), the
+  websockets of `/ws/` included, and has no `errors` filter: the API answers
+  404 and 503 with a JSON body that the UI reads.
+- Login with Authentik OIDC (application `oilmillsoft`, redirect URI
+  `https://oilmillsoft.${DOMAIN}/api/v1/auth/oidc/callback/`). The role
+  comes from the groups `oilmill-superuser`, `oilmill-admin`,
+  `oilmill-office`, `oilmill-tablet`, `oilmill-forklift` and
+  `oilmill-viewer`; a person in none of them is refused. A local superuser
+  stays for emergencies (setup code in the backend log on the first start).
+- Secrets: `oilmillsoft-secrets` (SOPS, loaded whole with `envFrom`): the
+  Django secret key, the Valkey password, the OIDC client secret, the VAPID
+  keys and their `mailto:` subject, which stays out of the values because
+  this repository is public. The database credentials come from the
+  `oilmillsoft-db-app` Secret that CloudNativePG generates.
+- Data: the CloudNativePG cluster `oilmillsoft-db` (PostgreSQL 16, the
+  version the app is tested with, two instances on `nfs-flash`) and the PVC
+  `oilmillsoft-media` (`nfs-flash`, RWX, only the logo). Migrations run as a
+  Helm pre-install/pre-upgrade Job, so the HelmRelease waits up to 35 minutes.
+- The namespace enforces the `restricted` Pod Security Standard. Gatus checks
+  `/healthz` on the public host.
 
 ### Merlo Fiorillo shop { #merlofiorillo-shop }
 

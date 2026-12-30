@@ -1,0 +1,23 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: oilmillsoft
+  namespace: flux-system
+spec:
+  interval: 1h
+  # Chart published by every release, with the same version as its images
+  # (the chart in the Git repository has the placeholder 0.0.0).
+  url: oci://ghcr.io/lucaam/charts/oilmillsoft
+  ref:
+    # Keep it in step with images.*.tag in helm-release.yaml.
+    tag: 0.1.0
+    digest: sha256:f37f97809f8a475fd43ed9af65b9197b9ba4fb8e63c5479ab6f0e137838eefaa
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+  # Accept only charts signed (cosign keyless) by the release workflow on main.
+  verify:
+    provider: cosign
+    matchOIDCIdentity:
+      - issuer: ^https://token\.actions\.githubusercontent\.com$
+        subject: ^https://github\.com/lucaam/oilmillsoft/\.github/workflows/release\.yml@refs/heads/main$

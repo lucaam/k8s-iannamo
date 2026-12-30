@@ -362,6 +362,24 @@ data:
           target_namespace: "ikea-scraper"
 
       # ========================================
+      # 🫒 OILMILLSOFT (UAT)
+      # ========================================
+      # /healthz goes through nginx to the backend and answers 503 when
+      # Postgres does not respond. The public host, because Django only
+      # accepts its own hostname.
+      - name: "OilMillSoft"
+        group: "OilMillSoft"
+        url: "https://oilmillsoft.${DOMAIN}/healthz"
+        interval: 2m
+        conditions:
+          - "[STATUS] == 200"
+          - "[BODY].status == ok"
+          - "[CERTIFICATE_EXPIRATION] > 336h"
+        extra-labels:
+          severity: "warning"
+          target_namespace: "oilmillsoft"
+
+      # ========================================
       # ☸️ KUBERNETES CORE
       # ========================================
       # - name: "Kubernetes API"
