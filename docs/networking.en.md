@@ -65,10 +65,14 @@ leaves every other route up.
 - `websecure` terminates TLS with the wildcard certificate, also set as the
   default certificate of the Traefik TLS store, and allows 600 seconds for
   reads, writes and idle connections, so that large uploads do not time out.
-- `websecure` runs the `traefik-errors` middleware on every response: a 404,
-  500 or 503 gets the matching page from the `traefik-error-pages` nginx
-  Deployment (HTML files in `infrastructure/traefik/error-pages/`). This also
-  replaces the JSON error bodies of APIs.
+- Error pages are applied per route, not on the entry point. A route rule
+  with an `ExtensionRef` filter to the `errors` Middleware of its namespace
+  (`middleware-errors.yaml` in the app directory) gets the matching page from
+  the `traefik-error-pages` nginx Deployment (HTML files in
+  `infrastructure/traefik/error-pages/`) for a 404, 500 or 503. This also
+  replaces the JSON error bodies of APIs, so an app whose API answers these
+  codes with its own body leaves the filter out. Put the filter first, so it
+  also covers the responses of the other middlewares of the rule.
 - The `catch-all` HTTPRoute takes the requests that match no other route and
   answers with a real 404, so a monitor notices when a route disappears.
 
@@ -95,8 +99,15 @@ spec:
         - path:
             type: PathPrefix
             value: /
-      # Only for apps without their own login, see below.
       filters:
+        # Traefik error pages; leave it out if the API answers 404/500/503
+        # with its own body (see Entry points).
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: errors
+        # Only for apps without their own login, see below.
         - type: ExtensionRef
           extensionRef:
             group: traefik.io

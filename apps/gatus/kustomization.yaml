@@ -9,3 +9,4 @@ resources:
   - pvc.yaml
   - httproute.yaml
   - servicemonitor-gatus.yaml
+  - middleware-errors.yaml

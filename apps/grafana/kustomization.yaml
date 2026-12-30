@@ -9,3 +9,4 @@ resources:
   - grafana-dashboards
   - helm-release.yaml
   - httproute.yaml
+  - middleware-errors.yaml

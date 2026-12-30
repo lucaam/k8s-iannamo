@@ -18,3 +18,9 @@ spec:
       backendRefs:
         - name: gatus
           port: 80
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: errors

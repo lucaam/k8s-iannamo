@@ -319,7 +319,7 @@ verso quell'host.
   `/wp-admin/setup-config.php`: finché il database è vuoto, chiunque arrivi
   all'installer potrebbe creare il primo amministratore. Un'installazione da
   zero passa da `kubectl port-forward`.
-- Come per ogni route dell'entry point `websecure`, Traefik sostituisce il
+- Come per le altre route con il filtro `errors`, Traefik sostituisce il
   corpo delle risposte 404, 500 e 503 con le proprie pagine di errore.
 
 ## Applicazioni disattivate e dismesse { #disabled }

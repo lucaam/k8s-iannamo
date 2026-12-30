@@ -115,8 +115,8 @@ CPU faceva fallire le probe durante i picchi.
   per i middleware e la IngressRoute della dashboard. Il provider Ingress di
   Kubernetes è spento.
 - Entry point `web` (80) e `websecure` (443): ogni richiesta HTTP viene
-  reindirizzata su HTTPS, e `websecure` serve le pagine di errore
-  personalizzate del middleware `traefik-errors`.
+  reindirizzata su HTTPS. Le pagine di errore personalizzate si applicano
+  per route (il Middleware `errors` di ogni namespace delle app).
 - La dashboard è pubblicata su `traefik.${DOMAIN}`, dietro la forward auth di
   Authentik.
 

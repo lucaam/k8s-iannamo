@@ -16,6 +16,11 @@ spec:
     # traefik-errors middleware on the websecure entrypoint replaces the body
     # with 404.html, keeping the 404 status.
     - filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: traefik-errors
         - type: URLRewrite
           urlRewrite:
             path:

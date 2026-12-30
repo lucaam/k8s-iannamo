@@ -8,3 +8,4 @@ resources:
   - httproute.yaml
   - middleware-authentik.yaml
   - code-server.yaml
+  - middleware-errors.yaml

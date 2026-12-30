@@ -22,3 +22,4 @@ resources:
   # Telegram credentials of Alertmanager (SOPS); the routing is in
   # helm-release.yaml
   - secret-alertmanager-telegram.sops.yaml
+  - middleware-errors.yaml

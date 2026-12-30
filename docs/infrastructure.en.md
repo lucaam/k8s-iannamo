@@ -111,8 +111,8 @@ bursts.
   CRDs, for middlewares and the dashboard IngressRoute. The Kubernetes Ingress
   provider is off.
 - Entry points `web` (80) and `websecure` (443): every HTTP request is
-  redirected to HTTPS, and `websecure` serves the custom error pages of the
-  `traefik-errors` middleware.
+  redirected to HTTPS. The custom error pages are applied per route (the
+  `errors` Middleware of each app namespace).
 - The dashboard is published at `traefik.${DOMAIN}` behind Authentik forward
   auth.
 

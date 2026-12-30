@@ -5,3 +5,4 @@ resources:
   - oci-repository.yaml
   - secret-ikea-scraper.sops.yaml
   - helm-release.yaml
+  - middleware-errors.yaml
