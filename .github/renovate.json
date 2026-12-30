@@ -215,6 +215,13 @@
       "labels": ["needs-review"]
     },
     {
+      "description": "oilmillsoft: the OCI chart and its three images (same release version) move together, reviewed by hand. Releases run database migrations",
+      "matchFileNames": ["apps/oilmillsoft/**"],
+      "groupName": "oilmillsoft",
+      "automerge": false,
+      "labels": ["needs-review", "stateful"]
+    },
+    {
       "description": "ikea-scraper: the OCI chart and the image (same release version) move together, reviewed by hand",
       "matchFileNames": ["apps/ikea-scraper/**"],
       "groupName": "ikea-scraper",

@@ -16,6 +16,7 @@ resources:
   - trek
   - social-media-reuploader
   - ikea-scraper
+  - oilmillsoft
   - media
   # - paperless-ngx
   # - ollama

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: oilmillsoft
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+  labels:
+    # Every pod of the chart runs as non-root, drops all capabilities, uses the
+    # RuntimeDefault seccomp profile and a read-only root filesystem.
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted

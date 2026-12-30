@@ -1,0 +1,33 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: oilmillsoft-db
+  namespace: oilmillsoft
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  instances: 2
+  # PostgreSQL 16: the version the application is tested with (its
+  # docker-compose.yml and CI). Renovate never proposes a major here.
+  imageName: ghcr.io/cloudnative-pg/postgresql:16.16-system-trixie@sha256:751fe8ad55b720455826c53e210a3cea4d4902a4f86adfd2afba205f8b9e414e
+  primaryUpdateStrategy: unsupervised
+  # UAT: it can wait (see infrastructure/priority-classes).
+  priorityClassName: homelab-low
+  # No CPU limit on purpose: bursty queries must not be throttled.
+  resources:
+    requests:
+      cpu: 20m
+      memory: 256Mi
+    limits:
+      memory: 768Mi
+  bootstrap:
+    initdb:
+      database: oilmillsoft
+      owner: oilmillsoft
+      # No secret: CNPG generates oilmillsoft-db-app (keys uri, host, port,
+      # dbname, user, username, password) and the chart reads its uri.
+  monitoring:
+    enablePodMonitor: true
+  storage:
+    storageClass: nfs-flash   # explicit: the cluster has no default StorageClass
+    size: 5Gi
