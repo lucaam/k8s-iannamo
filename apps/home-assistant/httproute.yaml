@@ -18,6 +18,12 @@ spec:
       backendRefs:
         - name: home-assistant
           port: 8080
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: errors
     # Tesla Fleet API: Tesla fetches the public key of the tesla_fleet
     # integration from this well-known path when the domain is registered.
     # HA cannot serve /.well-known/ itself, so the path is rewritten to the
@@ -28,6 +34,11 @@ spec:
             type: Exact
             value: /.well-known/appspecific/com.tesla.3p.public-key.pem
       filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: errors
         - type: URLRewrite
           urlRewrite:
             path:
@@ -57,6 +68,11 @@ spec:
             type: PathPrefix
             value: /
       filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: errors
         - type: ExtensionRef
           extensionRef:
             group: traefik.io
@@ -98,3 +114,9 @@ spec:
       backendRefs:
         - name: home-assistant
           port: 8080
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: errors

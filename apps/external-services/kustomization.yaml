@@ -6,3 +6,4 @@ resources:
   - endpoints.yaml
   - middleware-authentik.yaml
   - httproute.yaml
+  - middleware-errors.yaml

@@ -17,6 +17,12 @@ spec:
     - path:
         type: PathPrefix
         value: /outpost.goauthentik.io
+    filters:
+    - type: ExtensionRef
+      extensionRef:
+        group: traefik.io
+        kind: Middleware
+        name: errors
     backendRefs:
     - name: ak-outpost-authentik-embedded-outpost  # Usa il servizio outpost diretto
       port: 9000

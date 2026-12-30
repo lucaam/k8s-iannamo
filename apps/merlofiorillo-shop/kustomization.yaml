@@ -10,3 +10,4 @@ resources:
   - helm-release.yaml
   - middleware-block-installer.yaml
   - httproute.yaml
+  - middleware-errors.yaml

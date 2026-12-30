@@ -7,3 +7,4 @@ resources:
   - secret-social-media-reuploader-vpn.sops.yaml
   - helm-release.yaml
   - httproute.yaml
+  - middleware-errors.yaml

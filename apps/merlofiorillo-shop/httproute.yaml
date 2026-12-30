@@ -30,6 +30,11 @@ spec:
           extensionRef:
             group: traefik.io
             kind: Middleware
+            name: errors
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
             name: block-installer
       backendRefs:
         - name: wordpress
@@ -41,3 +46,9 @@ spec:
       backendRefs:
         - name: wordpress
           port: 80
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: errors

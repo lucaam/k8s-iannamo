@@ -309,7 +309,7 @@ and a hand-written `Endpoints` object point Traefik at that host.
   `/wp-admin/setup-config.php`: while the database is empty, anyone reaching
   the installer could create the first administrator. A fresh install goes
   through `kubectl port-forward`.
-- As on every route of the `websecure` entry point, Traefik replaces the
+- As on the other routes with the `errors` filter, Traefik replaces the
   bodies of the 404, 500 and 503 responses with its own error pages.
 
 ## Disabled and retired applications { #disabled }

@@ -66,10 +66,14 @@ l'emissione per il negozio fallisce, tutte le altre route restano su.
   certificato di default del TLS store di Traefik, e concede 600 secondi a
   letture, scritture e connessioni inattive, così gli upload grandi non vanno
   in timeout.
-- `websecure` applica a ogni risposta il middleware `traefik-errors`: un 404,
-  500 o 503 riceve la pagina corrispondente dal Deployment nginx
-  `traefik-error-pages` (file HTML in `infrastructure/traefik/error-pages/`).
-  Questo sostituisce anche i corpi JSON degli errori delle API.
+- Le pagine di errore si applicano per route, non sull'entry point. Una
+  regola con un filtro `ExtensionRef` al Middleware `errors` del suo namespace
+  (`middleware-errors.yaml` nella cartella dell'app) riceve, per un 404, 500
+  o 503, la pagina corrispondente dal Deployment nginx `traefik-error-pages`
+  (file HTML in `infrastructure/traefik/error-pages/`). Questo sostituisce
+  anche i corpi JSON degli errori delle API, quindi un'app la cui API risponde
+  a questi codici con un proprio corpo non mette il filtro. Il filtro va per
+  primo, così copre anche le risposte degli altri middleware della regola.
 - La HTTPRoute `catch-all` prende le richieste che non corrispondono a
   nessun'altra route e risponde con un 404 vero, così un monitor si accorge
   quando una route sparisce.
@@ -96,8 +100,15 @@ spec:
         - path:
             type: PathPrefix
             value: /
-      # Solo per le app senza un login proprio, vedi sotto.
       filters:
+        # Pagine di errore di Traefik; da omettere se l'API risponde a
+        # 404/500/503 con un proprio corpo (vedi Entry point).
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: errors
+        # Solo per le app senza un login proprio, vedi sotto.
         - type: ExtensionRef
           extensionRef:
             group: traefik.io

@@ -20,3 +20,9 @@ spec:
       backendRefs:
         - name: social-media-reuploader-gui
           port: 8081
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: errors

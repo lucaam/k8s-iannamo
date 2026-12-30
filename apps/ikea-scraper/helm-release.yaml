@@ -31,6 +31,21 @@ spec:
               - op: add
                 path: /spec/template/spec/priorityClassName
                 value: homelab-low
+          # Traefik error pages, applied per route (see middleware-errors.yaml).
+          # The chart's HTTPRoute (gatewayApi) has no value for filters.
+          - target:
+              group: gateway.networking.k8s.io
+              kind: HTTPRoute
+              labelSelector: app.kubernetes.io/instance=ikea-scraper
+            patch: |
+              - op: add
+                path: /spec/rules/0/filters
+                value:
+                  - type: ExtensionRef
+                    extensionRef:
+                      group: traefik.io
+                      kind: Middleware
+                      name: errors
   # The release name equals the chart name, so the resources are named
   # ikea-scraper, ikea-scraper-gui, ikea-scraper-data, ikea-scraper-sa
   # without fullnameOverride.

@@ -12,3 +12,4 @@ resources:
   - prowlarr.yaml
   - transmission.yaml
   - httproute.yaml
+  - middleware-errors.yaml

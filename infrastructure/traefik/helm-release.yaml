@@ -73,8 +73,9 @@ spec:
         http:
           tls:
             enabled: true
-          middlewares:
-            - traefik-traefik-errors@kubernetescrd
+          # No entry point middlewares: the error pages are applied per route
+          # (an ExtensionRef filter to the `errors` Middleware of the app's
+          # namespace), so that an app can keep its own 404/500/503 bodies.
         transport:
           respondingTimeouts:
             readTimeout: 600s

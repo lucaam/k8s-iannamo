@@ -351,7 +351,13 @@ spec:
                 value: "{{ .Values.authentik.web.path }}"
 
           # -- Route filters
-          filters: []
+          # Traefik error pages, applied per route (see middleware-errors.yaml).
+          filters:
+            - type: ExtensionRef
+              extensionRef:
+                group: traefik.io
+                kind: Middleware
+                name: errors
 
           # -- Additional custom rules that can be added to the route
           additionalRules: []
