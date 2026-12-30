@@ -10,8 +10,8 @@ spec:
   url: oci://ghcr.io/lucaam/charts/oilmillsoft
   ref:
     # Keep it in step with images.*.tag in helm-release.yaml.
-    tag: 0.1.2
-    digest: sha256:d02f4db96a41a5e3c77434874920351213c8f04832c3624358c04fa756ccbd2c
+    tag: 0.1.9
+    digest: sha256:be8e7c80a3f503a9d129703dfea61a3dc5b3062c5e8e2c21bc035e4b2b8c8114
   layerSelector:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy

@@ -56,6 +56,13 @@
   "customManagers": [
     {
       "customType": "regex",
+      "description": "OilMillSoft images in apps/oilmillsoft/helm-release.yaml. The chart keys them as images.<component>, not image:, so the flux manager does not see them, and a chart bump alone would pair a new chart with old images (chart 0.1.9 needs the 0.1.9 web image). One dependency per image, pinned as tag@digest; the oilmillsoft group puts them in the chart's PR",
+      "managerFilePatterns": ["/(^|/)apps/oilmillsoft/helm-release\\.yaml$/"],
+      "matchStrings": ["repository: (?<depName>ghcr\\.io/lucaam/oilmillsoft-[a-z]+)\\s+tag: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)@(?<currentDigest>sha256:[a-f0-9]{64})\""],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
       "description": "Gateway API CRDs pulled from raw GitHub URLs: one dependency per URL, all bumped in the same PR. Only plain vX.Y.Z releases (no rc or monthly tags)",
       "managerFilePatterns": ["/(^|/)infrastructure/crds/gateway-api/kustomization\\.yaml$/"],
       "matchStrings": ["kubernetes-sigs/gateway-api/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/"],
