@@ -24,17 +24,18 @@ spec:
   values:
     host: "oilmillsoft.${DOMAIN}"
     # Same release as the chart (oci-repository.yaml). The digest is pinned in
-    # the tag, so that Renovate moves tag and digest together.
+    # the tag; a regex manager in .github/renovate.json bumps them together
+    # with the chart, because the flux manager only sees `image:` keys.
     images:
       backend:
         repository: ghcr.io/lucaam/oilmillsoft-backend
-        tag: "0.1.2@sha256:dfe6a1865b006063f4195cf5efcc160c0f07518f527be6c89a18425e065e42ab"
+        tag: "0.1.9@sha256:bdc152a389123dfdb1b53351c84a15140d159a440748401d2df10b5c3c2a817f"
       web:
         repository: ghcr.io/lucaam/oilmillsoft-web
-        tag: "0.1.2@sha256:72db4639959e8ab84827e5392f9a580cd79e3d8418d1022a16c73834af803e45"
+        tag: "0.1.9@sha256:bb701ceac765bd8cd04aa784688ec4d1775a37b43f2a74298e506573d9529e4e"
       ingestion:
         repository: ghcr.io/lucaam/oilmillsoft-ingestion
-        tag: "0.1.2@sha256:23b9486f066064cdcf543233bc0d5af4a2c6fd5ba40b4ee70c6681717e519b75"
+        tag: "0.1.9@sha256:ed809a07ecf6399584081f7a90d228762a1e018c7899f5268cde720d46be3e72"
     # SECRET_KEY, Valkey password, OIDC client secret, VAPID keys and subject.
     existingSecret: oilmillsoft-secrets
     database:
