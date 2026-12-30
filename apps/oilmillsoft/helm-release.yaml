@@ -23,6 +23,15 @@ spec:
   # oilmillsoft-web, -backend, -worker, -beat and -redis.
   values:
     host: "oilmillsoft.${DOMAIN}"
+    # Three proxies append to X-Forwarded-For before the backend: Cloudflare
+    # (the visitor), Traefik (the Cloudflare edge, trusted only from the
+    # Cloudflare ranges) and nginx (the Traefik pod). The app takes the
+    # entry numProxies from the right, like DRF, but never past the start
+    # of the header, so a request from the LAN or straight to the router
+    # (two entries) still gives its own client. With the chart's 2, every
+    # visitor through Cloudflare would share the address of an edge node,
+    # and one person's failed logins would throttle everybody.
+    numProxies: 3
     # Same release as the chart (oci-repository.yaml). The digest is pinned in
     # the tag; a regex manager in .github/renovate.json bumps them together
     # with the chart, because the flux manager only sees `image:` keys.

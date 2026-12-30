@@ -319,6 +319,8 @@ and a hand-written `Endpoints` object point Traefik at that host.
   version the app is tested with, two instances on `nfs-flash`) and the PVC
   `oilmillsoft-media` (`nfs-flash`, RWX, only the logo). Migrations run as a
   Helm pre-install/pre-upgrade Job, so the HelmRelease waits up to 35 minutes.
+- `numProxies: 3`: Cloudflare, Traefik and nginx append to `X-Forwarded-For`,
+  so the rate limits see the visitor and not a Cloudflare edge node.
 - The namespace enforces the `restricted` Pod Security Standard. Gatus checks
   `/healthz` on the public host.
 
