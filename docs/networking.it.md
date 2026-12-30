@@ -77,6 +77,16 @@ l'emissione per il negozio fallisce, tutte le altre route restano su.
 - La HTTPRoute `catch-all` prende le richieste che non corrispondono a
   nessun'altra route e risponde con un 404 vero, così un monitor si accorge
   quando una route sparisce.
+- Le app vedono l'indirizzo reale del client. Il Service `traefik` ha
+  `externalTrafficPolicy: Local`, quindi le connessioni mantengono
+  l'indirizzo di origine, e `websecure` si fida dell'header
+  `X-Forwarded-For` solo dagli intervalli dei server di Cloudflare
+  (`forwardedHeaders.trustedIPs`). Una richiesta che passa da Cloudflare
+  porta l'indirizzo del visitatore. Una richiesta dalla LAN o diretta al
+  router porta il proprio. MetalLB annuncia `192.168.178.10` solo da un
+  nodo con un pod di Traefik pronto, quindi le due repliche sono distribuite
+  sui due worker. Gli intervalli di Cloudflare vengono da
+  `https://www.cloudflare.com/ips-v4` e si aggiornano a mano.
 
 ### Route
 
