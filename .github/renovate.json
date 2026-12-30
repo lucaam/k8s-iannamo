@@ -215,9 +215,11 @@
       "labels": ["needs-review"]
     },
     {
-      "description": "oilmillsoft: the OCI chart and its three images (same release version) move together, reviewed by hand. Releases run database migrations",
+      "description": "oilmillsoft: the OCI chart and its three images (same release version) move together, reviewed by hand. Releases run database migrations. It is a UAT that gets a release for every fix, so no release age: the 3-day minimumReleaseAge of the Docker rule could never be computed anyway, because GHCR publishes no tag timestamps",
       "matchFileNames": ["apps/oilmillsoft/**"],
       "groupName": "oilmillsoft",
+      "minimumReleaseAge": "0 days",
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
       "automerge": false,
       "labels": ["needs-review", "stateful"]
     },
