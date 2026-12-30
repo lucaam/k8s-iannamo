@@ -330,6 +330,9 @@ verso quell'host.
   `oilmillsoft-media` (`nfs-flash`, RWX, solo il logo). Le migrazioni girano
   in un Job Helm pre-install/pre-upgrade, quindi la HelmRelease aspetta fino a
   35 minuti.
+- `numProxies: 3`: Cloudflare, Traefik e nginx aggiungono una voce a
+  `X-Forwarded-For`, così i limiti di frequenza vedono il visitatore e non un
+  nodo di Cloudflare.
 - Il namespace applica il Pod Security Standard `restricted`. Gatus controlla
   `/healthz` sull'host pubblico.
 
