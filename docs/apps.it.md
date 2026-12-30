@@ -311,7 +311,9 @@ verso quell'host.
   `docs/deploy/kubernetes.md` nel repository dell'app.
 - La HTTPRoute manda ogni percorso a `oilmillsoft-web` (nginx), compresi i
   websocket di `/ws/`, e non ha il filtro `errors`: l'API risponde ai 404 e
-  503 con un JSON che la UI legge.
+  503 con un JSON che la UI legge. Il suo unico filtro è il Middleware
+  `hsts` (`Strict-Transport-Security`, un giorno), perché CSP e
+  Cache-Control li imposta nginx.
 - Login con Authentik OIDC (applicazione `oilmillsoft`, redirect URI
   `https://oilmillsoft.${DOMAIN}/api/v1/auth/oidc/callback/`). Il ruolo viene
   dai gruppi `oilmill-superuser`, `oilmill-admin`, `oilmill-office`,

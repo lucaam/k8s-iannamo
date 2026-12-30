@@ -1,0 +1,12 @@
+# HSTS for every response of the host, also the SPA and static files that
+# nginx serves (OILMILL_HSTS_SECONDS would cover only Django's responses).
+# It only adds Strict-Transport-Security: nginx keeps CSP and Cache-Control.
+# One day to start; raise it once the UAT is stable.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: hsts
+  namespace: oilmillsoft
+spec:
+  headers:
+    stsSeconds: 86400
