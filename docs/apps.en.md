@@ -301,7 +301,9 @@ and a hand-written `Endpoints` object point Traefik at that host.
   `docs/deploy/kubernetes.md` in the app repository.
 - The HTTPRoute sends every path to `oilmillsoft-web` (nginx), the
   websockets of `/ws/` included, and has no `errors` filter: the API answers
-  404 and 503 with a JSON body that the UI reads.
+  404 and 503 with a JSON body that the UI reads. Its only filter is the
+  `hsts` Middleware (`Strict-Transport-Security`, one day), because nginx
+  sets CSP and Cache-Control itself.
 - Login with Authentik OIDC (application `oilmillsoft`, redirect URI
   `https://oilmillsoft.${DOMAIN}/api/v1/auth/oidc/callback/`). The role
   comes from the groups `oilmill-superuser`, `oilmill-admin`,
