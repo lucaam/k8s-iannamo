@@ -47,6 +47,23 @@ spec:
     deployment:
       replicas: 2
 
+    # One replica per worker. With externalTrafficPolicy Local (service below),
+    # MetalLB announces 192.168.178.10 only from a node that runs a ready
+    # Traefik pod, so two pods on one node would leave no failover.
+    # pod-template-hash spreads each ReplicaSet on its own, so the surge pod
+    # of a rollout can always land; Honor leaves the tainted control plane out.
+    topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        nodeTaintsPolicy: Honor
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: traefik
+            app.kubernetes.io/instance: traefik-traefik
+        matchLabelKeys:
+          - pod-template-hash
+
     # --- PROVIDERS ---
     providers:
       kubernetesGateway:
@@ -81,6 +98,29 @@ spec:
             readTimeout: 600s
             idleTimeout: 600s
             writeTimeout: 600s
+        # Keep the X-Forwarded-For that Cloudflare sends, so that the apps see
+        # the real client. Only the Cloudflare edge is trusted
+        # (https://www.cloudflare.com/ips-v4, checked 2026-12-30); a client
+        # that reaches the router directly gets its own address. Works only
+        # with externalTrafficPolicy Local, because with Cluster Traefik sees
+        # a node address instead of the Cloudflare edge.
+        forwardedHeaders:
+          trustedIPs:
+            - 173.245.48.0/20
+            - 103.21.244.0/22
+            - 103.22.200.0/22
+            - 103.31.4.0/22
+            - 141.101.64.0/18
+            - 108.162.192.0/18
+            - 190.93.240.0/20
+            - 188.114.96.0/20
+            - 197.234.240.0/22
+            - 198.41.128.0/17
+            - 162.158.0.0/15
+            - 104.16.0.0/13
+            - 104.24.0.0/14
+            - 172.64.0.0/13
+            - 131.0.72.0/22
 
     # --- INGRESS ROUTE DASHBOARD ---
     ingressRoute:
@@ -111,6 +151,12 @@ spec:
         metallb.io/ip-allocated-from-pool: external-pool
         metallb.io/allow-shared-ip: external-pool
         metallb.io/loadBalancerIPs: 192.168.178.10
+      # Local keeps the client source address (no SNAT to a node), so Traefik
+      # sees the Cloudflare edge or the LAN client. No other Service shares
+      # 192.168.178.10; MetalLB would refuse to share it between a Local and
+      # a Cluster Service.
+      spec:
+        externalTrafficPolicy: Local
 
     # --- RESOURCES ---
     # Every route goes through Traefik (see infrastructure/priority-classes).

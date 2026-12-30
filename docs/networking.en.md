@@ -75,6 +75,15 @@ leaves every other route up.
   also covers the responses of the other middlewares of the rule.
 - The `catch-all` HTTPRoute takes the requests that match no other route and
   answers with a real 404, so a monitor notices when a route disappears.
+- The apps see the real client address. The `traefik` Service has
+  `externalTrafficPolicy: Local`, so connections keep their source address,
+  and `websecure` trusts the `X-Forwarded-For` header only from the
+  Cloudflare edge ranges (`forwardedHeaders.trustedIPs`). A request through
+  Cloudflare carries the visitor's address. A request from the LAN or
+  straight to the router carries its own. MetalLB announces
+  `192.168.178.10` only from a node with a ready Traefik pod, so the two
+  replicas are spread over the two workers. The Cloudflare ranges come from
+  `https://www.cloudflare.com/ips-v4` and are updated by hand.
 
 ### Routes
 
