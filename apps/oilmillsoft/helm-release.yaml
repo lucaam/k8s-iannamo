@@ -38,13 +38,13 @@ spec:
     images:
       backend:
         repository: ghcr.io/lucaam/oilmillsoft-backend
-        tag: "0.1.9@sha256:bdc152a389123dfdb1b53351c84a15140d159a440748401d2df10b5c3c2a817f"
+        tag: "0.1.20@sha256:0ff9f0fb3fc26e3a435c4885aada2b311b63c2e0b7a70f13176e7bfbcc4ee6b4"
       web:
         repository: ghcr.io/lucaam/oilmillsoft-web
-        tag: "0.1.9@sha256:bb701ceac765bd8cd04aa784688ec4d1775a37b43f2a74298e506573d9529e4e"
+        tag: "0.1.20@sha256:66fb4780918fca3dbcf35b8514faab85433711a524580e7760e2499b56a3dfea"
       ingestion:
         repository: ghcr.io/lucaam/oilmillsoft-ingestion
-        tag: "0.1.9@sha256:ed809a07ecf6399584081f7a90d228762a1e018c7899f5268cde720d46be3e72"
+        tag: "0.1.20@sha256:77cd8a10acedf6051eda4400e0e8cc4f716cc8bffedf3826d146a744ed113549"
     # SECRET_KEY, Valkey password, OIDC client secret, VAPID keys and subject.
     existingSecret: oilmillsoft-secrets
     database:
