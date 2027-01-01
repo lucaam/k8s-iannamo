@@ -52,7 +52,7 @@ spec:
         # The kubelet creates missing subPath directories as root, which
         # uid 1000 cannot write to: create them first, as uid 1000.
         - name: init-dirs
-          image: ghcr.io/nezreka/soulsync:3.7.5@sha256:280546094ac7dbbb345b669007144675696de8c243bb0873807b9f58fca6c448
+          image: ghcr.io/nezreka/soulsync:3.8.0@sha256:07ecffdb611a200777fa99a0ab058815bbbae8117f340f6a916a90668e88636e
           command:
             - mkdir
             - -p
@@ -82,7 +82,7 @@ spec:
               mountPath: /data
       containers:
         - name: soulsync
-          image: ghcr.io/nezreka/soulsync:3.7.5@sha256:280546094ac7dbbb345b669007144675696de8c243bb0873807b9f58fca6c448
+          image: ghcr.io/nezreka/soulsync:3.8.0@sha256:07ecffdb611a200777fa99a0ab058815bbbae8117f340f6a916a90668e88636e
           env:
             - name: TZ
               value: Europe/Rome
