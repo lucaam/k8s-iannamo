@@ -84,6 +84,12 @@ leaves every other route up.
   `192.168.178.10` only from a node with a ready Traefik pod, so the two
   replicas are spread over the two workers. The Cloudflare ranges come from
   `https://www.cloudflare.com/ips-v4` and are updated by hand.
+- Routes on `${DOMAIN}` (and `immich.lan`, the Alexa host) accept connections
+  only from the Cloudflare edge, the LAN and the pods: the `origin-allowlist`
+  Middleware of each namespace, the first filter of every rule. The router
+  forwards 443 straight to Traefik, so without it a client calling the home
+  IP directly would skip Cloudflare and its geo block. The shop stays open,
+  because its hostnames are DNS only.
 
 ### Routes
 

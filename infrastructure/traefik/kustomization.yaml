@@ -8,6 +8,7 @@ resources:
   - helm-release.yaml
   - middleware.yaml
   - catch-all.yaml
+  - middleware-origin-allowlist.yaml
 
 configMapGenerator:
   - name: traefik-error-pages

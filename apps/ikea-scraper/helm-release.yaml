@@ -45,6 +45,11 @@ spec:
                     extensionRef:
                       group: traefik.io
                       kind: Middleware
+                      name: origin-allowlist
+                  - type: ExtensionRef
+                    extensionRef:
+                      group: traefik.io
+                      kind: Middleware
                       name: errors
   # The release name equals the chart name, so the resources are named
   # ikea-scraper, ikea-scraper-gui, ikea-scraper-data, ikea-scraper-sa

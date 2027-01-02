@@ -357,6 +357,11 @@ spec:
               extensionRef:
                 group: traefik.io
                 kind: Middleware
+                name: origin-allowlist
+            - type: ExtensionRef
+              extensionRef:
+                group: traefik.io
+                kind: Middleware
                 name: errors
 
           # -- Additional custom rules that can be added to the route

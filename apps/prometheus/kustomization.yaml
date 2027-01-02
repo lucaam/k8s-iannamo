@@ -23,3 +23,4 @@ resources:
   # helm-release.yaml
   - secret-alertmanager-telegram.sops.yaml
   - middleware-errors.yaml
+  - middleware-origin-allowlist.yaml

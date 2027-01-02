@@ -9,3 +9,4 @@ resources:
   - middleware-authentik.yaml
   - code-server.yaml
   - middleware-errors.yaml
+  - middleware-origin-allowlist.yaml

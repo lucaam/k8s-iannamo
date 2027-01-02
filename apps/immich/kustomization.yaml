@@ -11,3 +11,4 @@ resources:
   - httproute-internal.yaml
   - middleware-buffering.yaml
   - middleware-errors.yaml
+  - middleware-origin-allowlist.yaml

@@ -132,6 +132,8 @@ spec:
         # IngressRoute, whose CRD requires {name, namespace} objects: plain
         # "name@provider" strings only work in ports.<entrypoint>.http.middlewares.
         middlewares:
+          - name: origin-allowlist
+            namespace: traefik
           - name: authentik-forward-auth
             namespace: traefik
           - name: traefik-errors
