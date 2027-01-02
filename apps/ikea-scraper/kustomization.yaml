@@ -6,3 +6,4 @@ resources:
   - secret-ikea-scraper.sops.yaml
   - helm-release.yaml
   - middleware-errors.yaml
+  - middleware-origin-allowlist.yaml

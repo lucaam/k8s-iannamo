@@ -87,6 +87,12 @@ l'emissione per il negozio fallisce, tutte le altre route restano su.
   nodo con un pod di Traefik pronto, quindi le due repliche sono distribuite
   sui due worker. Gli intervalli di Cloudflare vengono da
   `https://www.cloudflare.com/ips-v4` e si aggiornano a mano.
+- Le route su `${DOMAIN}` (e `immich.lan`, l'host di Alexa) accettano
+  connessioni solo dai server di Cloudflare, dalla LAN e dai pod: il
+  Middleware `origin-allowlist` di ogni namespace, primo filtro di ogni
+  regola. Il router inoltra la 443 direttamente a Traefik, quindi senza di
+  esso chi chiama l'IP di casa salterebbe Cloudflare e il suo blocco
+  geografico. Il negozio resta aperto, perché i suoi nomi sono solo DNS.
 
 ### Route
 

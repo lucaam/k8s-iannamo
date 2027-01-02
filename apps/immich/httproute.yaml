@@ -20,6 +20,11 @@ spec:
       extensionRef:
         group: traefik.io
         kind: Middleware
+        name: origin-allowlist
+    - type: ExtensionRef
+      extensionRef:
+        group: traefik.io
+        kind: Middleware
         name: errors
     - type: ExtensionRef
       extensionRef:

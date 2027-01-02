@@ -23,6 +23,11 @@ spec:
           extensionRef:
             group: traefik.io
             kind: Middleware
+            name: origin-allowlist
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
             name: errors
     # Tesla Fleet API: Tesla fetches the public key of the tesla_fleet
     # integration from this well-known path when the domain is registered.
@@ -34,6 +39,11 @@ spec:
             type: Exact
             value: /.well-known/appspecific/com.tesla.3p.public-key.pem
       filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: origin-allowlist
         - type: ExtensionRef
           extensionRef:
             group: traefik.io
@@ -68,6 +78,11 @@ spec:
             type: PathPrefix
             value: /
       filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: origin-allowlist
         - type: ExtensionRef
           extensionRef:
             group: traefik.io
@@ -115,6 +130,11 @@ spec:
         - name: home-assistant
           port: 8080
       filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: origin-allowlist
         - type: ExtensionRef
           extensionRef:
             group: traefik.io

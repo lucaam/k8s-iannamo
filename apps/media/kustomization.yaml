@@ -13,3 +13,4 @@ resources:
   - transmission.yaml
   - httproute.yaml
   - middleware-errors.yaml
+  - middleware-origin-allowlist.yaml

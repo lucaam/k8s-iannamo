@@ -10,3 +10,4 @@ resources:
   - httproute.yaml
   - servicemonitor-gatus.yaml
   - middleware-errors.yaml
+  - middleware-origin-allowlist.yaml
